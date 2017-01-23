@@ -218,9 +218,9 @@ Please note that for account payouts the bank and account is attached to the rec
 [transfer](transfer.md)
 
  
-+[main doc](api_doc.md)
-+[sender](sender.md)
-+[receiver](receiver.md)
-+[transfer](transfer.md)
-+[status](status.md)
++[main doc](api_doc.md) 
++[sender](sender.md) 
++[receiver](receiver.md) 
++[transfer](transfer.md) 
++[status](status.md) 
 +[cancel](cancel.md)
