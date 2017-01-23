@@ -181,8 +181,8 @@ more information:
   - bank R/A
   - bank_branch R/A
   
-Please note that for account payouts the bank and account is attached to the receipient not the transfer.
-[receiver](receiver.md)
+Please note that for account payouts the bank and account is attached to the recipient not the transfer.
+more information: [receiver](receiver.md)
 
 
 ##3) transfer
@@ -208,6 +208,8 @@ Please note that for account payouts the bank and account is attached to the rec
   Fields:
   - trans_ref R
 
+more information: [status](status.md)
+
 ##3) cancel
   https://api.tempo.eu.com/v1/cancel
 
@@ -215,7 +217,7 @@ Please note that for account payouts the bank and account is attached to the rec
   - trans_ref R
 
 
-[transfer](transfer.md)
+more information: [cancel](cancel.md)
 
  
 + [main doc](api_doc.md) 
