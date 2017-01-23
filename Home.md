@@ -202,6 +202,19 @@ Please note that for account payouts the bank and account is attached to the rec
   - service_level
   - beneficiary_account R/A
  
+##3) status
+  https://api.tempo.eu.com/v1/status
+
+  Fields:
+  - trans_ref R
+
+##3) cancel
+  https://api.tempo.eu.com/v1/cancel
+
+  Fields:
+  - trans_ref R
+
+
 [transfer](transfer.md)
 
  
@@ -209,4 +222,5 @@ Please note that for account payouts the bank and account is attached to the rec
 +[sender](sender.md)
 +[receiver](receiver.md)
 +[transfer](transfer.md)
-+[status](status.md) 
++[status](status.md)
++[cancel](cancel.md)
