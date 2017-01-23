@@ -158,8 +158,7 @@ R/A = Required on account payouts
   - id_details R the passport no or id number
   - id_expiry R iso date: YYYY-MM-DD. pls validate expiry prior to submit
 
-more information:
-[sender](sender.md)
+more information:[sender](sender.md)
 
 ##2) receiver (beneficiary):
   https://api.tempo.eu.com/v1/receiver
@@ -182,6 +181,7 @@ more information:
   - bank_branch R/A
   
 Please note that for account payouts the bank and account is attached to the recipient not the transfer.
+
 more information: [receiver](receiver.md)
 
 
@@ -201,6 +201,8 @@ more information: [receiver](receiver.md)
   - payment_method R
   - service_level
   - beneficiary_account R/A
+
+more information:[transfer](transfer.md)
  
 ##3) status
   https://api.tempo.eu.com/v1/status
