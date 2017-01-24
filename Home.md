@@ -107,7 +107,7 @@ please note that only api_enabled=y countries are currently available via the ap
 
 Input fields:
 
-destination_countryi    required
+destination_country    required
 
 Optional:
 
