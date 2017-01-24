@@ -38,7 +38,7 @@ curl http://api.tempo.eu.com/v1/status -d trans_ref=TEA048968001040 -u test_GGs4
 
 Normally there are 5 status results:
 - HQ_OK - queued but not sent
-- SENT_FOR_PAY -available for pickup in the country or in the process of being send to the account
+- SENT_FOR_PAY -available for pickup in the country or in the process of being sent to the account
 - PAID - confirmed that this has been picked up or the account has been credited
 - ERROR - Error on the transaction
 - ABORTED - transaction is being held for review
