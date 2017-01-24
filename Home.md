@@ -65,7 +65,7 @@ You will currently need the country_id to do the pricing calls. In v2 of our API
 
 ##countrymap.json
 
-`curl https://api.tempo.eu.com/countriesmap.json`
+`curl https://api.tempo.eu.com/countrymap.json`
 
 results:
 
