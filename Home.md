@@ -3,7 +3,7 @@
 
 ##Background of the api:
 
-The TEMPO API leverages  [REST](https://en.wikipedia.org/wiki/Representational_state_transfer). The api is a rest + json or rest/json api. This means you can submit your queries using a post and form or format your code adding the http header: "Content-Type: application/json" or simply as a form.
+The TEMPO API leverages  [REST](https://en.wikipedia.org/wiki/Representational_state_transfer). The api is a rest + json or rest/json api. This means you can submit your queries using by adding the http header: "Content-Type: application/json" or simply as a form using post.
 
 Our API has standard, resource-oriented URLs, and uses HTTP response codes to indicate API errors. 
 We use built-in HTTP features, like HTTP authentication and HTTP verbs, which are understood by most off-the-shelf HTTP clients. We support cross-origin resource sharing, and so allow you to interact securely with our API from a client-side app. You should never expose your secret API key in any public website's client-side code. JSON is returned by all API responses, including errors.
@@ -11,7 +11,9 @@ We use built-in HTTP features, like HTTP authentication and HTTP verbs, which ar
 To make the API as explorable as possible, accounts have test mode and live mode API keys. There is no "switch" for changing between modes, just use the appropriate key to perform a live or test transaction. Requests made with test mode credentials never hit the banking networks and incur no cost.
 
 Authenticate your account when using the API by including your secret API key in the request. Your API keys carry many privileges, so be sure to keep them secret! Do not share your secret API keys in publicly accessible areas such GitHub, client-side code, and so forth.
+
 All API requests must be made over HTTPS. Calls made over plain HTTP will fail. API requests without authentication will also fail. For now with the exception of pricing calls.
+
 TEMPO uses conventional HTTP response codes to indicate the success or failure of an API request. In general, codes in the 2xx range indicate success, codes in the 4xx range indicate an error that failed given the information provided (e.g., a required parameter was omitted, a charge failed, etc.), and codes in the 5xx range indicate an error with Stripe's servers (these are rare). 
 
 Not all errors map cleanly onto HTTP response codes, however. When a request is valid but does not complete successfully we also include a status field in the response json that will contain either 'SUCCESS' or 'FAIL'.
@@ -70,7 +72,7 @@ There are two files json files that contain static data regarding the tempo payo
 ```
 
 
-You will currently need the country_id to do the pricing calls. In v2 of our API we will remove this requirement.
+You will currently need the country_id to do the pricing calls. In v2 of our API we will remove this requirement. Country numbers under 500 are normally source countries.
 
 ##countrymap.json
 
@@ -134,7 +136,8 @@ Optional:
 
 + service_level         default=1
 
-+ transfer_type         default='Cash'
++ transfer_type         default='Account'
+
 e.g.
 `curl https://api.tempo.eu.com/v1/prices -d destination_country=990`
 
