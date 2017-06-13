@@ -5,7 +5,8 @@
 
 The TEMPO API leverages  [REST](https://en.wikipedia.org/wiki/Representational_state_transfer). The api is a rest + json or rest/json api. This means you can submit your queries using a post and form or format your code adding the http header: "Content-Type: application/json" or simply as a form.
 
-Our API has standard, resource-oriented URLs, and uses HTTP response codes to indicate API errors. We use built-in HTTP features, like HTTP authentication and HTTP verbs, which are understood by most off-the-shelf HTTP clients. We support cross-origin resource sharing, and so allow you to interact securely with our API from a client-side app. You should never expose your secret API key in any public website's client-side code. JSON is returned by all API responses, including errors.
+Our API has standard, resource-oriented URLs, and uses HTTP response codes to indicate API errors. 
+We use built-in HTTP features, like HTTP authentication and HTTP verbs, which are understood by most off-the-shelf HTTP clients. We support cross-origin resource sharing, and so allow you to interact securely with our API from a client-side app. You should never expose your secret API key in any public website's client-side code. JSON is returned by all API responses, including errors.
 
 To make the API as explorable as possible, accounts have test mode and live mode API keys. There is no "switch" for changing between modes, just use the appropriate key to perform a live or test transaction. Requests made with test mode credentials never hit the banking networks and incur no cost.
 
@@ -15,12 +16,19 @@ TEMPO uses conventional HTTP response codes to indicate the success or failure o
 Not all errors map cleanly onto HTTP response codes, however. When a request is valid but does not complete successfully we also include a status field in the response json that will contain either 'SUCCESS' or 'FAIL'.
 
 +200 - OK    Everything worked as expected.
+
 +400 - Bad Request   The request was unacceptable, often due to missing a required parameter. Check the json message field for more details
+
 +401 - Unauthorized  No valid API key provided.
+
 +402 - Request Failed    The parameters were valid but the request failed.
+
 +404 - Not Found The requested resource doesn't exist.
+
 +409 - Conflict  The request conflicts with another request 
+
 +429 - Too Many Requests Too many requests hit the API too quickly. We recommend an exponential backoff of your requests.
+
 +500, 502, 503, 504 - Server Errors  Something went wrong on the back end. (rare)
  
  
