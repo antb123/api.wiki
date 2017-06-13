@@ -13,6 +13,7 @@ To make the API as explorable as possible, accounts have test mode and live mode
 Authenticate your account when using the API by including your secret API key in the request. Your API keys carry many privileges, so be sure to keep them secret! Do not share your secret API keys in publicly accessible areas such GitHub, client-side code, and so forth.
 All API requests must be made over HTTPS. Calls made over plain HTTP will fail. API requests without authentication will also fail. For now with the exception of pricing calls.
 TEMPO uses conventional HTTP response codes to indicate the success or failure of an API request. In general, codes in the 2xx range indicate success, codes in the 4xx range indicate an error that failed given the information provided (e.g., a required parameter was omitted, a charge failed, etc.), and codes in the 5xx range indicate an error with Stripe's servers (these are rare). 
+
 Not all errors map cleanly onto HTTP response codes, however. When a request is valid but does not complete successfully we also include a status field in the response json that will contain either 'SUCCESS' or 'FAIL'.
 
 +200 - OK    Everything worked as expected.
@@ -44,14 +45,14 @@ For example in curl:
 
 or 
 
-`curl http://api.tempo.eu.com/v1/prices -d source_country=02 -d destination_country=990`
+`curl https://api.tempo.eu.com/v1/prices -d source_country=02 -d destination_country=990`
 
 
 We are using http basic authentication. You should receive your test or live authentication key prior to using the api. To receive your api key please email support@tempo.eu.com or open a ticket.
 
 ##Verification of connection:
 
-`curl test_GGs4loCDSGp8o6lu6n42: http://api.tempo.eu.com/v1/hello
+`curl test_GGs4loCDSGp8o6lu6n42: https://api.tempo.eu.com/v1/hello
 `
 
 ##Static data
@@ -120,13 +121,20 @@ destination_country    required
 Optional:
 
 + source_country        default=01
+
 + destination_country   required
+
 + source_amount         default=1000
+
 + destination_currency
+
 + promo_code            default=''
+
 + amount_type           default=SOURCE (DESTINATION)
+
 + service_level         default=1
 
++ transfer_type         default='Cash'
 e.g.
 `curl https://api.tempo.eu.com/v1/prices -d destination_country=990`
 
@@ -136,10 +144,13 @@ Currently the pricing api does not have authentication. In the future it may be 
 ##API calls for customers and transactions:
 
 + 3 calls for creation
+
 + 1 call for status retrieval
+
 + 1 call for transaction cancellation
 
 R = Required
+
 R/A = Required on account payouts
 
 ##1) sender (remitter):
