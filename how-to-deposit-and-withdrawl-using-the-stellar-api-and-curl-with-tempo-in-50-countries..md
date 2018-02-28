@@ -16,6 +16,7 @@ curl -X GET  -d asset_code=EURT -d account_number=GA4GYS22FOQKWPQT7SSSBAHSJ3HWAG
 ```
 ### required
 **asset_code** - must be one of EURT LKR XOF XAF (get the full list of supported currencies from the stellar.toml)
+
 **account_number** - stellar address. If is funded already it must trust the proposed asset or the call will fail. According to the protocol if the address does not exist it will be created once the funds are received with the proper trust-lines in place.
 
 ### Result:
@@ -38,16 +39,25 @@ The code is separated from the text to make automation easier.
 
 ### Optional but recommended:
 We highly recommend you submit the following fields:
+
 **amount** - amount of deposit which helps identify the transfer and manage if there is an error optional
+
 **email** - email contact of the depositing person in the event there is an issue optional
 
 ### Very optional
+
 **method** - method of deposit e.g. sepa, card, cash, sofort, unistream: default sepa
+
 **memo_type** - not used... but you can supply it (see stellar docs for types). We in general only support text
+
 **memo** - text you need in the resulting memo 
 
+## DEPOSIT TYPES
+
 **FOR SEPA** deposit you can initiate it yourself but in general it is initiated by the client who sends to tempo's accout the suggested funds
+
 **FOR CASH** - the client needs to go to one of the tempo agent locations and tell the agent they want to pay funds to "Online" and Stellar. They will need to provide the code as the 
+
 **FOR UNISTREAM **- your client needs to go to unistream bank in one of the following countries and makde
 
 
