@@ -1,4 +1,4 @@
-## Deposit
+## DEPOSIT
 
 Tempo follows the Stellar deposit protocol with a couple of extensions..
 
@@ -58,7 +58,10 @@ We highly recommend you submit the following fields:
 
 **FOR CASH** - the client needs to go to one of the tempo agent locations and tell the agent they want to pay funds to "Online" and Stellar. They will need to provide the code as the 
 
-**FOR UNISTREAM **- your client needs to go to unistream bank in one of the following countries and makde
+**FOR UNISTREAM**
+
+a) your client needs to go to unistream bank in one of the following countries and make a deposit to TEMPO FRANCE ANYWHERE
+b) they go to https://tempo.eu.com and forward the funds to stellar
 
 
 
