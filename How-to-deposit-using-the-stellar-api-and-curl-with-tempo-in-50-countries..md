@@ -30,11 +30,12 @@ The resulting json should look like:
     "how": "Send sepa payment to BRED BANQUE IBAN: FR76 1010 7002 3000 5220 3386 959, BIC BREDFRPPXXX with the NOTE field containing D201802280687CC5D.",
     "eta": 43200,
     "code": "D201802280687CC5D",
+    "url": "",
     "extra_info": "Maximum fee for SEPA is 5 EUR"
 }
 ```
 
-The code is separated from the text to make automation easier. The code may contain a url where to forward the user to do the payment
+The code is separated from the text to make automation easier. The code may contain a url where to forward the user to do the payment. Currently this is not yet implemented
 
 
 ### Optional but recommended:
