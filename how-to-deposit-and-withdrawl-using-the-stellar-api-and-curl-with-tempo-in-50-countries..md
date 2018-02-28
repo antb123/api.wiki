@@ -34,7 +34,7 @@ The resulting json should look like:
 }
 ```
 
-The code is separated from the text to make automation easier.
+The code is separated from the text to make automation easier. The code may contain a url where to forward the user to do the payment
 
 
 ### Optional but recommended:
