@@ -21,13 +21,16 @@ b) from the stellar.toml you have the deposit server address. You can use this t
 curl -X GET  -d asset_code=EURT -d account_number=GA4GYS22FOQKWPQT7SSSBAHSJ3HWAGXZDBC3OWIBQOTQ42EUVDJW6VP6 -d email=atest@gmail.com https://api.tempo.eu.com/v1/deposit
 ```
 
-
-### required
-**asset_code** - must be one of EURT LKR XOF XAF (get the full list of supported currencies from the stellar.toml)
-
-**account** - stellar address. If is funded already it must trust the proposed asset or the call will fail. According to the protocol if the address does not exist it will be created once the funds are received with the proper trust-lines in place.
-
-**email** - email contact of the depositing person in the event there is an issue.  This is used to validate registration with tempo. If an existing user wants to deposit to a new stellar address this could trigger a kyc process unless there is a partner_code as below
+### Request:
+Name | Type | Description
+-----|------|------------
+`asset_code` | string | - must be one of EURT LKR XOF XAF (get the full list of supported currencies from the stellar.toml)
+`account` | string | stellar address. If is funded already it must trust the proposed asset or the call will fail. According to the protocol if the address does not exist it will be created once the funds are received with the proper trust-lines in place.
+`email` | string | (optional) amount of deposit which helps identify the transfer and manage if there is an error.
+`partner_code` | string | (optional) code for partner using system. If you are a tempo partner and are doing kyc yourself you will need to include this reference otherwise we will send a kyc email to unregistered depositers. Unless there is a partner code the name on the sending account should match the sending account name.
+`method` | string | (optional) method of deposit e.g. sepa, swift, card, cash, sofort, unistream: default sepa
+`memo_type` | string | not used... but you can supply it (see stellar docs for types). We in general only support text
+`memo` | string | (optional)- text you need in the resulting memo. For Partners that are using this as a client identifier this can be used instead of email.
 
 
 
@@ -53,20 +56,7 @@ The resulting json should look like:
 The code is separated from the text to make automation easier. The code may contain a url where to forward the user to do the payment. Currently this is not yet implemented
 
 
-### Optional but recommended:
-We highly recommend you submit the following fields:
 
-**amount** - amount of deposit which helps identify the transfer and manage if there is an error -  optional
-
-### Very optional
-
-**method** - method of deposit e.g. sepa, swift, card, cash, sofort, unistream: default sepa
-
-**memo_type** - not used... but you can supply it (see stellar docs for types). We in general only support text
-
-**memo** - text you need in the resulting memo. For Partners that are using this as a client identifier this can be used instead of email.
-
-**partner_code** - if you are a tempo partner and are doing kyc yourself you will need to include this reference otherwise we will send a kyc email to unregistered depositers. Unless there is a partner code the name on the sending account should match the sending account name.
 
 ## DEPOSIT TYPES
 
