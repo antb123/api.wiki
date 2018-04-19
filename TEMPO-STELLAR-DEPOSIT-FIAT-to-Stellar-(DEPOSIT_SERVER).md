@@ -43,7 +43,7 @@ The resulting json should look like:
     "eta": 43200,
     "iban":  "FR76 1010 7002 3000 5220 3386 95",
     "bank":  "BRED BANQUE",
-    "bic":  "BREDFRPPXXX",
+    "swift":  "BREDFRPPXXX",
     "code": "D201802280687CC5D",
     "url": "",
     "extra_info": "Maximum fee for SEPA is 5 EUR"
