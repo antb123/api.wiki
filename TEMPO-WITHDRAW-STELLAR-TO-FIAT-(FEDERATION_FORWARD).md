@@ -21,7 +21,7 @@ curl -s https://tempo.eu.com/.well-known/stellar.toml | grep FEDERATION_SERVER
 FEDERATION_SERVER="https://api.tempo.eu.com/v1/federate"
 ```
 
-b) from the stellar.toml you have the federation server server address. The result you will receive the address where you can withdrawl funds
+b) from the stellar.toml you have the federation server server address. The result you will receive the address where you can withdraw funds
 ```
 curl -X GET -d blah=test https://api.tempo.eu.com/v1/federate
 ```
@@ -30,12 +30,13 @@ curl -X GET -d blah=test https://api.tempo.eu.com/v1/federate
 Name | Type | Description
 -----|------|------------
 `type` | string | typically type is forward or name req:type choices=['name', 'id', 'forward']
-`q` | string | (optional) help='q=<string to look up> req:type'
+`q` | string | (optional) string to look up if this is a name lookup otherwise blank
 `forward_type` | string | (optional) typically type is the type of forward choices=['bank_account', 'cash', 'crypto']
 `account` | string | (optional) account number'
 `iban` | object | (optional) iban field is required if forward_type=bank_account and destination is the sepa eurozone: req: amount', type=iban_no
 `country` | string | (optional) country that in iso2 format
 `email` | string | (optional) email - useful on errors
+`partner_code` | string | (optional) partner_code - used by tempo partners
 `receiver_name` | string | (optional) receiver name on the account. Required if partner_code is blank
 `memo_type` | string | (optional) memo type: req: memo_type (see stellar docs for types)
 
