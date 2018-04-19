@@ -19,6 +19,10 @@ curl -X GET  -d asset_code=EURT -d account_number=GA4GYS22FOQKWPQT7SSSBAHSJ3HWAG
 
 **account_number** - stellar address. If is funded already it must trust the proposed asset or the call will fail. According to the protocol if the address does not exist it will be created once the funds are received with the proper trust-lines in place.
 
+**email** - email contact of the depositing person in the event there is an issue optional. This is used to validate registration with tempo. If an existing user wants to deposit to a new stellar address this could trigger a kyc process.
+
+
+
 ### Result:
 The resulting json should look like:
 ```
@@ -43,8 +47,6 @@ We highly recommend you submit the following fields:
 
 **amount** - amount of deposit which helps identify the transfer and manage if there is an error optional
 
-**email** - email contact of the depositing person in the event there is an issue optional
-
 ### Very optional
 
 **method** - method of deposit e.g. sepa, card, cash, sofort, unistream: default sepa
@@ -53,9 +55,11 @@ We highly recommend you submit the following fields:
 
 **memo** - text you need in the resulting memo 
 
+**partner_code** - if you are a tempo partner and are doing kyc yourself you will need to include this reference otherwise we will send a kyc email to unregistered depositers. Unless there is a partner code the name on the sending account should match the sending account name.
+
 ## DEPOSIT TYPES
 
-**FOR SEPA** deposit you can initiate it yourself but in general it is initiated by the client who sends to tempo's accout the suggested funds
+**FOR SEPA** deposit you can initiate it yourself but in general it is initiated by the client who sends to tempo's account the suggested funds
 
 **FOR CASH** - the client needs to go to one of the tempo agent locations and tell the agent they want to pay funds to "Online" and Stellar. They will need to provide the code as the 
 
@@ -64,6 +68,8 @@ We highly recommend you submit the following fields:
 a) your client needs to go to unistream bank in one of the following countries and make a deposit to TEMPO FRANCE ANYWHERE
 b) they go to https://tempo.eu.com and forward the funds to stellar
 
+**SEPA or BANK WIRE RECEIVED**
+We check the code to ensure it matches and amount and the name on the sending account to ensure it matches. The client should receive an email that payment was received to client unless that is disabled. Typically once we receive payment the transaction should be sent off within 5-30 min to Stellar
 
 
 
