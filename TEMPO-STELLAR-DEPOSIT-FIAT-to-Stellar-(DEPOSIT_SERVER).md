@@ -5,6 +5,7 @@ Tempo follows the Stellar deposit protocol with a couple of extensions..
 [https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md)
 
 a) Get the deposit server url
+
 LIVE: https://tempo.eu.com/.well-known/stellar.toml
 
 TEST: https://blue.tempo.eu.com/.well-known/stellar.toml
