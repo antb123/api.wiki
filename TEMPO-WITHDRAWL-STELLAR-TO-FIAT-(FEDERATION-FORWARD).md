@@ -36,7 +36,7 @@ Name | Type | Description
 `iban` | object | (optional) iban field is required if forward_type=bank_account and destination is the sepa eurozone: req: amount', type=iban_no
 `country` | string | (optional) country that in iso2 format
 `email` | string | (optional) email - useful on errors
-`receiver_name` | string | (optional) receiver name on the account 
+`receiver_name` | string | (optional) receiver name on the account. Required if partner_code is blank
 `memo_type` | string | (optional) memo type: req: memo_type (see stellar docs for types)
 
 
@@ -61,9 +61,9 @@ curl -X GET -d type=name -d q=in*tempo.eu.com https://api.tempo.eu.com/v1/federa
 }
 
 ```
-### EXAMPLE ACCOUNT LOOKUP
+### EXAMPLE EU CASH OUT
 ```
-curl -X GET -d type=name -d q=in*tempo.eu.com https://api.tempo.eu.com/v1/federate
+curl -X GET -d type=forward -d q=in*tempo.eu.com https://api.tempo.eu.com/v1/federate
 
 {
     "stellar_address": "in*tempo.eu.com",
