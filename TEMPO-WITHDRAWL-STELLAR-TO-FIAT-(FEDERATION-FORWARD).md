@@ -4,11 +4,14 @@ Tempo follows the Stellar federation forward protocol with a couple of extension
 
 Federation is typically used for name lookups but it is also used for CRYPTO to FIAT conversions stellar documentation is located in two places:
 [https://www.stellar.org/developers/guides/concepts/federation.html](https://www.stellar.org/developers/guides/concepts/federation.html)
+
 and here
+
 [https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0002.md](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0002.md)
 
 a) Get the federation server url
 LIVE: https://tempo.eu.com/.well-known/stellar.toml
+
 TEST: https://blue.tempo.eu.com/.well-known/stellar.toml
 
 ```
@@ -20,7 +23,7 @@ b) from the stellar.toml you have the federation server server address. The resu
 ```
 curl -X GET -d blah=test https://api.tempo.eu.com/v1/federate
 ```
-### fiends
+### fields
         
 Name | Type | Description
 -----|------|------------
