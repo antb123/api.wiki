@@ -3,6 +3,7 @@
 Tempo follows the Stellar federation forward protocol with a couple of extensions..
 
 Federation is typically used for name lookups but it is also used for CRYPTO to FIAT conversions stellar documentation is located in two places:
+
 [https://www.stellar.org/developers/guides/concepts/federation.html](https://www.stellar.org/developers/guides/concepts/federation.html)
 
 and here
