@@ -32,7 +32,7 @@ Name | Type | Description
 `type` | string | typically type is forward or name req:type choices=['name', 'id', 'forward']
 `q` | string | (optional) help='q=<string to look up> req:type'
 `forward_type` | string | (optional) typically type is the type of forward choices=['bank_account', 'cash', 'crypto']
-`account_number` | string | (optional) account number'
+`account` | string | (optional) account number'
 `iban` | object | (optional) iban field is required if forward_type=bank_account and amount in the asset_code: req: amount', type=iban_no
 `country` | string | (optional) country that in iso2 format
 `email` | string | (optional) email - useful on errors
