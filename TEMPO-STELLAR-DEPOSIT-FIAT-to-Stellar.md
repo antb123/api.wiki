@@ -4,7 +4,11 @@ Tempo follows the Stellar deposit protocol with a couple of extensions..
 
 [https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0006.md)
 
-a) get https://tempo.eu.com/.well-known/stellar.toml
+a) Get the deposit server url
+LIVE: https://tempo.eu.com/.well-known/stellar.toml
+TEST: https://blue.tempo.eu.com/.well-known/stellar.toml
+
+
 ```
 curl -s https://tempo.eu.com/.well-known/stellar.toml | grep DEPOSIT_SERVER
 DEPOSIT_SERVER="https://api.tempo.eu.com/v1/deposit"
@@ -19,7 +23,7 @@ curl -X GET  -d asset_code=EURT -d account_number=GA4GYS22FOQKWPQT7SSSBAHSJ3HWAG
 
 **account_number** - stellar address. If is funded already it must trust the proposed asset or the call will fail. According to the protocol if the address does not exist it will be created once the funds are received with the proper trust-lines in place.
 
-**email** - email contact of the depositing person in the event there is an issue. If there is a partner_code this is not required otherwise it is required.  This is used to validate registration with tempo. If an existing user wants to deposit to a new stellar address this could trigger a kyc process.
+**email** - email contact of the depositing person in the event there is an issue.  This is used to validate registration with tempo. If an existing user wants to deposit to a new stellar address this could trigger a kyc process unless there is a partner_code as below
 
 
 
@@ -45,11 +49,11 @@ The code is separated from the text to make automation easier. The code may cont
 ### Optional but recommended:
 We highly recommend you submit the following fields:
 
-**amount** - amount of deposit which helps identify the transfer and manage if there is an error optional
+**amount** - amount of deposit which helps identify the transfer and manage if there is an error -  optional
 
 ### Very optional
 
-**method** - method of deposit e.g. sepa, card, cash, sofort, unistream: default sepa
+**method** - method of deposit e.g. sepa, swift, card, cash, sofort, unistream: default sepa
 
 **memo_type** - not used... but you can supply it (see stellar docs for types). We in general only support text
 
@@ -59,17 +63,20 @@ We highly recommend you submit the following fields:
 
 ## DEPOSIT TYPES
 
-**FOR SEPA** deposit you can initiate it yourself but in general it is initiated by the client who sends to tempo's account the suggested funds
+**FOR SEPA** Send the funds from one of the many European countries that support sepa
 
-**FOR CASH** - the client needs to go to one of the tempo agent locations and tell the agent they want to pay funds to "Online" and Stellar. They will need to provide the code as the 
+**FOR CASH** - the client needs to go to one of the tempo agent locations and tell the agent they want to pay funds to "Online" and Stellar. Currently in development 
+
+**FOR SWIFT** - the client needs to send to the bank specified in the result. 
+
 
 **FOR UNISTREAM**
 
 a) your client needs to go to unistream bank in one of the following countries and make a deposit to TEMPO FRANCE ANYWHERE
 b) they go to https://tempo.eu.com and forward the funds to stellar
 
-**SEPA or BANK WIRE RECEIVED**
-We check the code to ensure it matches and amount and the name on the sending account to ensure it matches. The client should receive an email that payment was received to client unless that is disabled. Typically once we receive payment the transaction should be sent off within 5-30 min to Stellar
+## ONCE THE SEPA or BANK WIRE IS RECEIVED
+We check the code to ensure it matches correctly. We also send the amount and the name on the sending account to ensure it matches. The client should receive an email that payment was received unless that function is disabled. Typically once we receive payment the transaction should be sent off within 5-30 min to Stellar to the specified address.
 
 
 
