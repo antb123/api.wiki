@@ -10,6 +10,7 @@ and here
 [https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0002.md](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0002.md)
 
 a) Get the federation server url
+
 LIVE: https://tempo.eu.com/.well-known/stellar.toml
 
 TEST: https://blue.tempo.eu.com/.well-known/stellar.toml
@@ -36,3 +37,38 @@ Name | Type | Description
 `email` | string | (optional) email - useful on errors
 `receiver_name` | string | (optional) receiver name on the account 
 `memo_type` | string | (optional) memo type: req: memo_type (see stellar docs for types)
+
+
+### RESPONSE
+
+```
+{
+  "stellar_address": <username*domain.tld>,
+  "account_id": <account_id>,
+  "memo_type": <"text">
+  "memo": <memo to attach to any payment. if "hash" type then will be base64 encoded> 
+}
+```
+
+### EXAMPLE NAME LOOKUP
+```
+curl -X GET -d type=name -d q=in*tempo.eu.com https://api.tempo.eu.com/v1/federate
+
+{
+    "stellar_address": "in*tempo.eu.com",
+    "account_id": "GBTPRPPKDWFZTWMOPNG6OLVU3HYUEIP7OOWQZRRJ72E72GY6UDMOZEUR"
+}
+
+```
+### EXAMPLE ACCOUNT LOOKUP
+```
+curl -X GET -d type=name -d q=in*tempo.eu.com https://api.tempo.eu.com/v1/federate
+
+{
+    "stellar_address": "in*tempo.eu.com",
+    "account_id": "GBTPRPPKDWFZTWMOPNG6OLVU3HYUEIP7OOWQZRRJ72E72GY6UDMOZEUR"
+}
+
+```
+
+
