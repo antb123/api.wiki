@@ -18,10 +18,12 @@ b) from the stellar.toml you have the deposit server address. You can use this t
 ```
 curl -X GET  -d asset_code=EURT -d account_number=GA4GYS22FOQKWPQT7SSSBAHSJ3HWAGXZDBC3OWIBQOTQ42EUVDJW6VP6 -d email=atest@gmail.com https://api.tempo.eu.com/v1/deposit
 ```
+
+
 ### required
 **asset_code** - must be one of EURT LKR XOF XAF (get the full list of supported currencies from the stellar.toml)
 
-**account_number** - stellar address. If is funded already it must trust the proposed asset or the call will fail. According to the protocol if the address does not exist it will be created once the funds are received with the proper trust-lines in place.
+**account** - stellar address. If is funded already it must trust the proposed asset or the call will fail. According to the protocol if the address does not exist it will be created once the funds are received with the proper trust-lines in place.
 
 **email** - email contact of the depositing person in the event there is an issue.  This is used to validate registration with tempo. If an existing user wants to deposit to a new stellar address this could trigger a kyc process unless there is a partner_code as below
 
@@ -37,6 +39,8 @@ The resulting json should look like:
     "min_amount": 1.98,
     "how": "Send sepa payment to BRED BANQUE IBAN: FR76 1010 7002 3000 5220 3386 959, BIC BREDFRPPXXX with the NOTE field containing D201802280687CC5D.",
     "eta": 43200,
+    "iban":  "FR76 1010 7002 3000 5220 3386 95",
+    "bic":  "BREDFRPPXXX",
     "code": "D201802280687CC5D",
     "url": "",
     "extra_info": "Maximum fee for SEPA is 5 EUR"
