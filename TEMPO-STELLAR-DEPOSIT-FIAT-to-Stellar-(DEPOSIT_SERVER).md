@@ -6,6 +6,7 @@ Tempo follows the Stellar deposit protocol with a couple of extensions..
 
 a) Get the deposit server url
 LIVE: https://tempo.eu.com/.well-known/stellar.toml
+
 TEST: https://blue.tempo.eu.com/.well-known/stellar.toml
 
 
@@ -40,6 +41,7 @@ The resulting json should look like:
     "how": "Send sepa payment to BRED BANQUE IBAN: FR76 1010 7002 3000 5220 3386 959, BIC BREDFRPPXXX with the NOTE field containing D201802280687CC5D.",
     "eta": 43200,
     "iban":  "FR76 1010 7002 3000 5220 3386 95",
+    "bank":  "BRED BANQUE",
     "bic":  "BREDFRPPXXX",
     "code": "D201802280687CC5D",
     "url": "",
@@ -80,7 +82,7 @@ a) your client needs to go to unistream bank in one of the following countries a
 b) they go to https://tempo.eu.com and forward the funds to stellar
 
 ## ONCE THE SEPA or BANK WIRE IS RECEIVED
-We check the code to ensure it matches correctly. We also send the amount and the name on the sending account to ensure it matches. The client should receive an email that payment was received unless that function is disabled. Typically once we receive payment the transaction should be sent off within 5-30 min to Stellar to the specified address.
+We check the code to ensure it matches correctly. We also check the amount and the name on the sending account to ensure it matches. The client should receive an email that payment was received if there is no partner_code. Typically once we receive payment the transaction should be sent off within 5-30 min to Stellar to the specified address.
 
 
 
