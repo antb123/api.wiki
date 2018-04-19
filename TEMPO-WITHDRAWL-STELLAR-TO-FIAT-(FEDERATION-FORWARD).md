@@ -1,0 +1,35 @@
+## WITHDRAWL
+
+Tempo follows the Stellar federation forward protocol with a couple of extensions..
+
+Federation is typically used for name lookups but it is also used for CRYPTO to FIAT conversions stellar documentation is located in two places:
+[https://www.stellar.org/developers/guides/concepts/federation.html](https://www.stellar.org/developers/guides/concepts/federation.html)
+and here
+[https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0002.md](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0002.md)
+
+a) Get the federation server url
+LIVE: https://tempo.eu.com/.well-known/stellar.toml
+TEST: https://blue.tempo.eu.com/.well-known/stellar.toml
+
+```
+curl -s https://tempo.eu.com/.well-known/stellar.toml | grep FEDERATION_SERVER
+FEDERATION_SERVER="https://api.tempo.eu.com/v1/federate"
+```
+
+b) from the stellar.toml you have the federation server server address. The result you will receive the address where you can withdrawl funds
+```
+curl -X GET -d blah=test https://api.tempo.eu.com/v1/federate
+```
+### fiends
+        
+Name | Type | Description
+-----|------|------------
+`type` | string | typically type is forward or name req:type choices=['name', 'id', 'forward']
+`q` | string | (optional) help='q=<string to look up> req:type'
+`forward_type` | string | (optional) typically type is the type of forward choices=['bank_account', 'cash', 'crypto']
+`account_number` | string | (optional) account number'
+`iban` | object | (optional) iban field is required if forward_type=bank_account and amount in the asset_code: req: amount', type=iban_no
+`country` | string | (optional) country that in iso2 format
+`email` | string | (optional) email - useful on errors
+`receiver_name` | string | (optional) receiver name on the account 
+`memo_type` | string | (optional) memo type: req: memo_type (see stellar docs for types)
