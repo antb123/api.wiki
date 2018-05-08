@@ -26,11 +26,12 @@ Name | Type | Description
 -----|------|------------
 `asset_code` | string | - must be one of EURT LKR XOF XAF (get the full list of supported currencies from the stellar.toml)
 `account` | string | stellar address. If is funded already it must trust the proposed asset or the call will fail. According to the protocol if the address does not exist it will be created once the funds are received with the proper trust-lines in place.
-`email` | string | (optional) amount of deposit which helps identify the transfer and manage if there is an error.
+`email` | string | (optional) helps identify the transfer and manage if there is an error.
 `partner_code` | string | (optional) code for partner using system. If you are a tempo partner and are doing kyc yourself you will need to include this reference otherwise we will send a kyc email to unregistered depositers. Unless there is a partner code the name on the sending account should match the sending account name.
 `method` | string | (optional) method of deposit e.g. sepa, swift, card, cash, sofort, unistream: default sepa
 `memo_type` | string | not used... but you can supply it (see stellar docs for types). We in general only support text
 `memo` | string | (optional)- text you need in the resulting memo. For Partners that are using this as a client identifier this can be used instead of email.
+`amount` | string | (optional) helps identify the transfer and manage if there is an error. If for example the user sends a transaction with no memo or email.
 
 
 
