@@ -27,7 +27,9 @@ Name | Type | Description
 `asset_code` | string | - must be one of EURT LKR XOF XAF (get the full list of supported currencies from the stellar.toml)
 `account` | string | stellar address. If is funded already it must trust the proposed asset or the call will fail. According to the protocol if the address does not exist it will be created once the funds are received with the proper trust-lines in place.
 `email` | string | (optional) helps identify the transfer and manage if there is an error.
-`partner_code` | string | (optional) code for partner using system. If you are a tempo partner and are doing kyc yourself you will need to include this reference otherwise we will send a kyc email to unregistered depositers. Unless there is a partner code the name on the sending account should match the sending account name.
+`partner_code` | string | (optional) code for partner using system. If you are a tempo partner and are doing kyc 
+yourself you will need to include this reference otherwise we will send a kyc email to unregistered depositers. Unless there is a partner code the name on the sending account should match the sending account name.
+`partner_trans_ref` | string | (optional) partner transaction reference partner will replace the code.
 `method` | string | (optional) method of deposit e.g. sepa, swift, card, cash, sofort, unistream: default sepa
 `memo_type` | string | not used... but you can supply it (see stellar docs for types). We in general only support text
 `memo` | string | (optional)- text you need in the resulting memo. For Partners that are using this as a client identifier this can be used instead of email.
@@ -63,7 +65,7 @@ The code is separated from the text to make automation easier. The code may cont
 
 **FOR SEPA** Send the funds from one of the many European countries that support sepa
 
-**FOR CASH** - the client needs to go to one of the tempo agent locations and tell the agent they want to pay funds to "Online" and Stellar. Currently in development 
+**FOR CASH** - the client needs to go to one of the tempo agent locations and tell the agent they want to pay funds to "Crypto" and Stellar. Currently in development 
 
 **FOR SWIFT** - the client needs to send to the bank specified in the result. 
 
